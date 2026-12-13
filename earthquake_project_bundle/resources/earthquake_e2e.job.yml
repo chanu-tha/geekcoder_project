@@ -21,6 +21,8 @@ resources:
                 page_attachment: {}
             warehouse_id: 84bc1365ee835160
             dashboard_id: ${resources.dashboards.earthquake_monitor.id}
+      run_as:
+        service_principle_name: ${var.service_principle_id}
       queue:
         enabled: true
       parameters:

@@ -19,6 +19,8 @@ variables:
     default: silver
   warehouse_id:
     description: The WarehouseID
+  service_principle_id:
+    description: SP id to execute end to end pipeline
 
 
 targets:
@@ -34,6 +36,7 @@ targets:
     variables:
       catalog: geekcoder_project_dab_dev
       warehouse_id: 84bc1365ee835160
+      service_principle_id: 77e8fc6e-286a-4289-93ed-4369148d3183
     presets:
       artifacts_dynamic_version: true
   prod:
@@ -45,6 +48,7 @@ targets:
     variables:
       catalog: geekcoder_project_dab_prod
       warehouse_id: 84bc1365ee835160
+      service_principle_id: 77e8fc6e-286a-4289-93ed-4369148d3183
     permissions:
       - user_name: chanutha.azure@gmail.com
         level: CAN_MANAGE
