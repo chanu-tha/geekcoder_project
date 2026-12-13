@@ -3,7 +3,8 @@ name: Deploy bundle (dev)
 on:
   workflow_dispatch:
   push:
-    branches: [dev]
+    branches:
+      - dev
 
 jobs:
   validate:
