@@ -17,6 +17,9 @@ resources:
       photon: true
       channel: CURRENT
       serverless: true
+      run_as:
+        service_principle_name: ${var.service_principle_id}
+        
       root_path: ../src/SDP_files/bronze_to_silver_earthquake
       parent_path: /Workspace/geek_coder/geekcoder_project/earthquake_project_bundle/src/SDP_files
 
