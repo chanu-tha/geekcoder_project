@@ -1,0 +1,221 @@
+{
+  "datasets": [
+    {
+      "name": "c955565c",
+      "displayName": "earthquake_detail",
+      "queryLines": [
+        "select * from earthquake_events"
+      ],
+      "catalog": "geekcoder_project_dev",
+      "schema": "silver"
+    },
+    {
+      "name": "e59b58f7",
+      "displayName": "agg_severity",
+      "queryLines": [
+        "WITH magnitude_bucket AS (\r\n",
+        "  SELECT CASE WHEN mag < 2 THEN 'Micro (<2)'\r\n",
+        "              WHEN mag BETWEEN 2 AND 4 THEN 'Light (2-4)'\r\n",
+        "              WHEN mag BETWEEN 4 AND 6 THEN 'Moderate (4-6)'\r\n",
+        "              WHEN mag BETWEEN 6 AND 8 THEN 'Strong (6-8)'\r\n",
+        "              ELSE 'Major (>8)' \r\n",
+        "          END AS severity_level\r\n",
+        "  FROM silver.earthquake_events\r\n",
+        ")\r\n",
+        "SELECT severity_level,\r\n",
+        "    count(*) as total_events\r\n",
+        "FROM magnitude_bucket\r\n",
+        "GROUP BY severity_level"
+      ],
+      "catalog": "geekcoder_project_dev",
+      "schema": "default"
+    }
+  ],
+  "pages": [
+    {
+      "name": "c77151c5",
+      "displayName": "Earthquake Dashboard",
+      "layout": [
+        {
+          "widget": {
+            "name": "6ec23431",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "# <span style=\"font-weight:500;font-family:Impact\">Earthquake Dashboard</span>"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 8,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "7d25bef6",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c955565c",
+                  "fields": [
+                    {
+                      "name": "mag",
+                      "expression": "`mag`"
+                    },
+                    {
+                      "name": "tsunami",
+                      "expression": "`tsunami`"
+                    },
+                    {
+                      "name": "time",
+                      "expression": "`time`"
+                    },
+                    {
+                      "name": "alert",
+                      "expression": "`alert`"
+                    },
+                    {
+                      "name": "place",
+                      "expression": "`place`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "mag"
+                  },
+                  {
+                    "fieldName": "tsunami"
+                  },
+                  {
+                    "fieldName": "time"
+                  },
+                  {
+                    "fieldName": "alert"
+                  },
+                  {
+                    "fieldName": "place"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 11,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "earthquake-event-location",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c955565c",
+                  "fields": [
+                    {
+                      "name": "latitude",
+                      "expression": "`latitude`"
+                    },
+                    {
+                      "name": "longitude",
+                      "expression": "`longitude`"
+                    },
+                    {
+                      "name": "mag",
+                      "expression": "`mag`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Earthquake Event Location",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "mark": {
+                "size": -2.9
+              },
+              "widgetType": "symbol-map",
+              "encodings": {
+                "coordinates": {
+                  "latitude": {
+                    "fieldName": "latitude"
+                  },
+                  "longitude": {
+                    "fieldName": "longitude"
+                  }
+                },
+                "size": {
+                  "fieldName": "mag",
+                  "scale": {
+                    "type": "quantitative",
+                    "domain": {
+                      "min": -1,
+                      "max": 10
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 11,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "ec2db9e3",
+      "displayName": "Global Filters",
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}

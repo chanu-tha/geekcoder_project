@@ -1,0 +1,24 @@
+# The main pipeline for earthquake_project_bundle
+
+resources:
+  pipelines:
+    pipeline_bronze_to_silver_earthquake:
+      name: bronze_to_silver_earthquake_dab
+      catalog: ${var.catalog}
+      schema: dev
+      configuration:
+        catalog_name: ${var.catalog}
+        bronze_layer: ${var.bronze_layer}
+        silver_layer: ${var.silver_layer}
+      libraries:
+        - glob:
+            include: ../src/SDP_files/bronze_to_silver_earthquake/transformations/**
+      continuous: false
+      photon: true
+      channel: CURRENT
+      serverless: true
+      root_path: ../src/SDP_files/bronze_to_silver_earthquake
+      parent_path: /Workspace/geek_coder/geekcoder_project/earthquake_project_bundle/src/SDP_files
+
+
+

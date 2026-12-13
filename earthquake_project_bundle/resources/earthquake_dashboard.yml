@@ -1,0 +1,6 @@
+resources:
+  dashboards:
+    earthquake_monitor:
+      display_name: "Earthquake_Dashboard"
+      file_path: ../src/dashboard/Earthquake_Data_Dashboard.lvdash.json
+      warehouse_id: ${var.warehouse_id}
