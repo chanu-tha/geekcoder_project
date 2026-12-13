@@ -1,0 +1,30 @@
+resources:
+  jobs:
+    Earthquake_end_to_end_pipeline:
+      name: Earthquake_end_to_end_pipeline
+      tasks:
+        - task_key: source_ingestion
+          notebook_task:
+            notebook_path: ../src/notebooks/ingestion_source_to_volume.ipynb
+            source: WORKSPACE
+        - task_key: source_to_bronze_to_silver_ingestion
+          depends_on:
+            - task_key: source_ingestion
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.pipeline_bronze_to_silver_earthquake.id}
+        - task_key: Earthquake_Dashboard_refresh
+          depends_on:
+            - task_key: source_to_bronze_to_silver_ingestion
+          dashboard_task:
+            subscription:
+              attachment:
+                page_attachment: {}
+            warehouse_id: 84bc1365ee835160
+            dashboard_id: ${resources.dashboards.earthquake_monitor.id}
+      queue:
+        enabled: true
+      parameters:
+        - name: catalog_name
+          default: ${var.catalog}
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/chanutha.azure@gmail.com
