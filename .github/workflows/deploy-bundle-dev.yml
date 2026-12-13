@@ -27,6 +27,7 @@ jobs:
 
       - name: Validate bundle
         run: databricks bundle validate -t dev
+        working-directory: earthquake_project_bundle
 
   deploy:
     name: Deploy to dev
@@ -46,3 +47,4 @@ jobs:
 
       - name: Deploy bundle (dev)
         run: databricks bundle deploy -t dev
+        working-directory: earthquake_project_bundle
